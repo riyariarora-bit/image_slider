@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Horizon — Interactive Image Slider</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <div class="title-group">
+        <span class="eyebrow">Interactive Gallery</span>
+        <h1>Image Slider</h1>
+      </div>
+
+      <div class="toolbar" aria-label="Slider settings">
+        <div class="segmented" role="group" aria-label="Transition mode">
+          <button type="button" class="seg-btn is-active" data-mode="slide" aria-pressed="true">Slide</button>
+          <button type="button" class="seg-btn" data-mode="fade" aria-pressed="false">Fade</button>
+        </div>
+
+        <button type="button" id="autoplayBtn" class="icon-pill" aria-pressed="true" title="Toggle Autoplay (Space)">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="autoplayLabel">Autoplay: On</span>
+        </button>
+
+        <button type="button" id="fullscreenBtn" class="icon-pill" aria-label="Toggle fullscreen" title="Fullscreen (F)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+          </svg>
+          <span>Fullscreen</span>
+        </button>
+      </div>
+    </header>
+
+    <section
+      id="slider"
+      class="slider"
+      aria-roledescription="carousel"
+      aria-label="Featured landscape photography"
+    >
+      <div class="slider-viewport" id="sliderViewport" tabindex="0">
+        <div class="slider-track" id="sliderTrack">
+          <article class="slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 4">
+            <img src="images/slide-1.jpg" alt="Misty emerald mountain peaks at sunrise with golden light piercing through clouds" draggable="false" />
+            <div class="slide-scrim"></div>
+            <div class="slide-caption">
+              <span class="slide-tag">Alpine Dawn</span>
+              <h2>Emerald Peaks at First Light</h2>
+              <p>Golden rays breaking across misty ridges high above the valley floor.</p>
+            </div>
+          </article>
+
+          <article class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
+            <img src="images/slide-2.jpg" alt="Calm turquoise coastal cove with dramatic sea cliffs at twilight" draggable="false" />
+            <div class="slide-scrim"></div>
+            <div class="slide-caption">
+              <span class="slide-tag">Coastal Horizon</span>
+              <h2>Twilight Over Sapphire Cove</h2>
+              <p>Warm sunset reflections drifting across sheltered turquoise waters.</p>
+            </div>
+          </article>
+
+          <article class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
+            <img src="images/slide-3.jpg" alt="Modern minimalist glass pavilion surrounded by autumn forest trees and a reflecting pool" draggable="false" />
+            <div class="slide-scrim"></div>
+            <div class="slide-caption">
+              <span class="slide-tag">Quiet Architecture</span>
+              <h2>Glass Pavilion in Autumn Mist</h2>
+              <p>Clean geometric lines mirrored in a still forest reflecting pool.</p>
+            </div>
+          </article>
+
+          <article class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
+            <img src="images/slide-4.jpg" alt="Vibrant green and violet aurora borealis dancing over snow-dusted pine trees and a frozen lake" draggable="false" />
+            <div class="slide-scrim"></div>
+            <div class="slide-caption">
+              <span class="slide-tag">Polar Night</span>
+              <h2>Aurora Above the Frozen Pines</h2>
+              <p>Ribbons of emerald and violet light shimmering under crisp Arctic stars.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="slide-counter" id="slideCounter" aria-live="polite">01 / 04</div>
+
+        <button type="button" class="nav-btn nav-prev" id="prevBtn" aria-label="Previous slide" title="Previous (Left Arrow)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <button type="button" class="nav-btn nav-next" id="nextBtn" aria-label="Next slide" title="Next (Right Arrow)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+
+        <div class="progress-bar" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="slider-footer">
+        <div class="dots" id="dotsContainer" role="tablist" aria-label="Choose a slide"></div>
+
+        <div class="thumbs" id="thumbsContainer" aria-label="Slide thumbnails">
+          <button type="button" class="thumb is-active" data-index="0" aria-label="Go to slide 1: Emerald Peaks at First Light">
+            <img src="images/slide-1.jpg" alt="" />
+          </button>
+          <button type="button" class="thumb" data-index="1" aria-label="Go to slide 2: Twilight Over Sapphire Cove">
+            <img src="images/slide-2.jpg" alt="" />
+          </button>
+          <button type="button" class="thumb" data-index="2" aria-label="Go to slide 3: Glass Pavilion in Autumn Mist">
+            <img src="images/slide-3.jpg" alt="" />
+          </button>
+          <button type="button" class="thumb" data-index="3" aria-label="Go to slide 4: Aurora Above the Frozen Pines">
+            <img src="images/slide-4.jpg" alt="" />
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <p class="hint">
+      Use <kbd>←</kbd> <kbd>→</kbd> arrow keys, drag/swipe, or press <kbd>Space</kbd> to pause.
+    </p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
